@@ -1,0 +1,41 @@
+general:
+  prefix: "&8[&bPoliticsSim&8]&r"
+  no-permission: "&cDu hast keine Berechtigung dafuer."
+  player-only: "&cNur Spieler koennen diesen Befehl nutzen."
+  reload-success: "&aPoliticsSim wurde erfolgreich neu geladen."
+  unknown-command: "&cUnbekannter Befehl."
+  not-implemented: "&eDieser Befehl ist noch nicht implementiert."
+
+politics:
+  status-header: "&bPoliticsSim Status"
+  version: "&7Version: &f{version}"
+  database: "&7Datenbank: &f{status}"
+  webserver: "&7Webserver: &f{status}"
+  language: "&7Sprache: &f{language}"
+  country-initialized: "&7Land initialisiert: &f{status}"
+
+country:
+  no-country: "&cEs wurde noch kein Land initialisiert."
+  info-header: "&bLandinformationen"
+
+party:
+  joined: "&aDu bist der Partei {party} beigetreten."
+  left: "&eDu hast deine Partei verlassen."
+  already-member: "&cDu bist bereits Mitglied einer Partei."
+  not-member: "&cDu bist in keiner Partei."
+
+ministry:
+  candidate-created: "&aDu bist jetzt Kandidat fuer {ministry}."
+  must-be-party-member: "&cDu musst Parteimitglied sein, um Ministerkandidat zu werden."
+  appointed: "&a{player} wurde als Minister fuer {ministry} ernannt."
+
+law:
+  proposed: "&aGesetzesvorschlag erstellt."
+  no-pending: "&cEs gibt keinen ausstehenden Gesetzesvorschlag."
+  confirmed: "&aGesetz bestaetigt und angewendet."
+  rejected: "&eGesetzesvorschlag abgelehnt."
+
+api:
+  no-country: "Es wurde noch kein Land initialisiert."
+  no-pending-law: "Es gibt keinen ausstehenden Gesetzesvorschlag."
+  no-parliament: "Keine Parlamentsdaten verfuegbar."

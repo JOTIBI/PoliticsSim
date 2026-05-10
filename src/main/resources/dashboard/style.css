@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: #f3f4f6;
+}
+
+.header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #374151;
+}
+
+.header h1 {
+  margin: 0 0 8px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.card {
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 16px;
+  background: #1f2937;
+}
+
+.empty {
+  color: #f59e0b;
+}

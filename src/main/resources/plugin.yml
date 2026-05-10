@@ -1,0 +1,38 @@
+name: PoliticsSim
+main: de.jotibi.politicssim.PoliticsSimPlugin
+version: 0.1.0
+api-version: "1.21"
+softdepend:
+  - Vault
+
+commands:
+  politics:
+    description: Main PoliticsSim command
+  country:
+    description: Country command
+  party:
+    description: Party command
+  ministry:
+    description: Ministry command
+  law:
+    description: Law command
+  election:
+    description: Election command
+  parliament:
+    description: Parliament command
+
+permissions:
+  politicssim.admin:
+    default: op
+  politicssim.reload:
+    default: op
+  politicssim.debug:
+    default: op
+  politicssim.citizen:
+    default: true
+  politicssim.president:
+    default: false
+  politicssim.minister:
+    default: false
+  politicssim.party.member:
+    default: true

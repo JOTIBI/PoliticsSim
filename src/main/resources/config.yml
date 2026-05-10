@@ -1,0 +1,187 @@
+server:
+  language: "en"
+  debug: false
+  timezone: "Europe/Berlin"
+
+database:
+  type: "sqlite"
+  sqlite-file: "plugins/PoliticsSim/database.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "politicssim"
+    username: "root"
+    password: "change-me"
+
+webserver:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8080
+  token: "change-this-token"
+  public-url: "http://localhost:8080"
+  expose-admin-api: false
+
+economy:
+  provider: "vault"
+  fallback-internal-economy: true
+  currency-name: "Dollar"
+  currency-symbol: "$"
+  starting-balances:
+    player: 1000
+    country: 1000000
+    party: 50000
+    ministry: 100000
+    union: 500000
+
+llm:
+  enabled: true
+  provider: "ollama"
+  routing:
+    law-analysis-provider: "codex"
+    citizen-dialog-provider: "ollama"
+    media-provider: "openai"
+    debate-provider: "anthropic"
+    fallback-provider: "ollama"
+  openai:
+    api-key: "YOUR_OPENAI_API_KEY"
+    model: "gpt-4.1-mini"
+    temperature: 0.7
+    max-output-tokens: 800
+    timeout-seconds: 30
+  anthropic:
+    api-key: "YOUR_ANTHROPIC_API_KEY"
+    model: "claude-3-5-haiku-latest"
+    temperature: 0.7
+    max-output-tokens: 800
+    timeout-seconds: 30
+  ollama:
+    base-url: "http://localhost:11434"
+    model: "llama3.1:8b"
+    temperature: 0.7
+    max-output-tokens: 800
+    timeout-seconds: 60
+  codex:
+    api-key: "YOUR_OPENAI_API_KEY"
+    model: "codex-mini-latest"
+    temperature: 0.4
+    max-output-tokens: 1200
+    timeout-seconds: 30
+
+setup:
+  initialize-on-first-start: true
+  default-country:
+    enabled: true
+    name: "Republic"
+    currency: "Dollar"
+    starting-budget: 1000000
+    starting-approval: 50
+    starting-trust: 50
+    starting-economy: 50
+    starting-inflation: 3.0
+    starting-stability: 50
+    starting-security: 50
+    starting-education: 50
+    starting-healthcare: 50
+    starting-unemployment: 5.0
+  default-population:
+    enabled: true
+    total-citizens: 100000
+    groups:
+      workers:
+        display-name: "Workers"
+        size-percent: 35
+        base-satisfaction: 50
+        base-trust: 50
+      entrepreneurs:
+        display-name: "Entrepreneurs"
+        size-percent: 15
+        base-satisfaction: 50
+        base-trust: 50
+      students:
+        display-name: "Students"
+        size-percent: 20
+        base-satisfaction: 50
+        base-trust: 50
+      seniors:
+        display-name: "Seniors"
+        size-percent: 20
+        base-satisfaction: 50
+        base-trust: 50
+      security:
+        display-name: "Police & Military"
+        size-percent: 10
+        base-satisfaction: 50
+        base-trust: 50
+  default-parties:
+    enabled: true
+    parties:
+      progress_party:
+        name: "Progress Party"
+        color: "#2E86DE"
+        ideology:
+          economy: 50
+          security: 50
+          freedom: 60
+          welfare: 55
+          environment: 55
+          democracy: 70
+      social_party:
+        name: "Social Party"
+        color: "#E74C3C"
+        ideology:
+          economy: 35
+          security: 45
+          freedom: 65
+          welfare: 80
+          environment: 65
+          democracy: 75
+
+simulation:
+  tick-interval-seconds: 60
+  day-length-minutes: 20
+  auto-save-interval-minutes: 5
+  min-value: 0
+  max-value: 100
+
+law-system:
+  require-confirmation: true
+  proposal-timeout-seconds: 300
+  max-law-length: 700
+  max-short-term-effect: 15
+  max-long-term-effect: 30
+  allow-free-text-laws: true
+  require-parliament-vote: false
+
+roles:
+  allow-party-membership: true
+  allow-minister-candidates: true
+  only-party-members-can-be-minister-candidates: true
+  president-appoints-ministers: true
+  parliament-confirms-ministers: false
+
+ministries:
+  enabled: true
+  types:
+    finance:
+      display-name: "Finance"
+    interior:
+      display-name: "Interior"
+    foreign_affairs:
+      display-name: "Foreign Affairs"
+    defense:
+      display-name: "Defense"
+    education:
+      display-name: "Education"
+    health:
+      display-name: "Health"
+    economy:
+      display-name: "Economy"
+    justice:
+      display-name: "Justice"
+
+ui:
+  scoreboard-enabled: true
+  bossbar-enabled: true
+  clickable-chat: true
+  inventory-gui: true
+  web-dashboard-enabled: true
